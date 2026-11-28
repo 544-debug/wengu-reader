@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com http://127.0.0.1:* http://localhost:*; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; manifest-src 'self'">
+<title>温故 · 阅读</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-any-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<div id="app" class="loading">
+  <header class="bar" id="bar">
+    <button class="ic back" id="back" aria-label="返回" hidden>‹</button>
+    <div class="ttl"><b id="ttl">温故</b><span id="sub"></span></div>
+    <button class="ic" id="tocBtn" aria-label="目录" hidden>目录</button>
+    <button class="ic" id="modeBtn" aria-label="切换看法" hidden>整张</button>
+    <button class="ic" id="findBtn" aria-label="搜索">搜索</button>
+    <button class="ic" id="menuBtn" aria-label="设置">⋯</button>
+  </header>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <main id="view"></main>
+  <div class="sheet-toc" id="toc" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="reader.js"></script>
+</body>
+</html>
