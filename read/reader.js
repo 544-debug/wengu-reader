@@ -538,7 +538,7 @@
     render();
     if (App.src) { status(""); sync(); }
   }
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || LS.get("sw", false))) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || LS.get("sw", false))) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
   window.__wgr = { App, sync, Store };     // (for the tests)
   start();
 })();
