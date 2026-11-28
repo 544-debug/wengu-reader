@@ -1,7 +1,7 @@
 /* 温故 · 阅读: the app itself kept on the device, so it opens without the network (github.io may be slow or out of reach).
    Its own files only: the network first, so a new version shows at once; the kept copy when the network fails or takes
    longer than 2.5 s. GitHub's API (the sheets) never goes through here: the page keeps those itself, by their ids. */
-const V = "wgr-shell-b4fdc673ed";
+const V = "wgr-shell-48531d1a0a";
 const SHELL = ["./", "index.html", "reader.js", "reader.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-any-192.png", "icon-any-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("wgr-shell-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

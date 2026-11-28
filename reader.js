@@ -364,7 +364,8 @@
     const loader = (im, k) => { const f = strip(k); if (!f) return null; keep.add(f.s); return async () => { try { im.src = await urlOf(f.s, "image/webp"); } catch (e) { im.alt = "没下载下来"; } }; };
     let h = "";
     if (mode === "whole") {
-      h += '<div class="sheet-whole" id="whole" style="aspect-ratio:' + W + "/" + H + '">' + (rf(s, "ov.webp") ? '<img class="ov" id="ov" alt="" decoding="async">' : "");
+      /* (on a wide computer screen: never wider than the sheet's own size, the pictures are made at 2×) */
+      h += '<div class="sheet-whole" id="whole" style="max-width:' + Math.round(W >= 2000 ? W / 2 : W) + "px;aspect-ratio:" + W + "/" + H + '">' + (rf(s, "ov.webp") ? '<img class="ov" id="ov" alt="" decoding="async">' : "");
       for (let k = 0; k < N; k++) h += '<img class="strip" data-k="' + k + '" decoding="async" style="top:' + (k * SH / H * 100) + "%;height:" + (Math.min(SH, H - k * SH) / H * 100) + '%" alt="">';
       h += "</div>";
     } else {
